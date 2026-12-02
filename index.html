@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sine 2025 PH – Cinema 1 to 6 Timeline</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<style>
+:root{--bg:#f7f4ee;--bg2:#fff;--tx:#1a1620;--mu:#5d5666;--ac:#c2410c;--bd:#e2dccf;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0b12;--bg2:#171421;--tx:#f3eefc;--mu:#a59db5;--ac:#fbbf24;--bd:#2c2640;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d0b12;--bg2:#171421;--tx:#f3eefc;--mu:#a59db5;--ac:#fbbf24;--bd:#2c2640;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{background:var(--bg);color:var(--tx);font-family:"Segoe UI",system-ui,sans-serif;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+.card{background:var(--bg2);border:1px solid var(--bd);border-radius:14px;transition:transform .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);border-color:var(--ac)}
+.hero{background:radial-gradient(circle at 20% 20%,#7c2d12aa,transparent 50%),radial-gradient(circle at 80% 60%,#4c1d95aa,transparent 50%),#0d0b12;color:#f3eefc}
+.chip{border:1px solid var(--bd);border-radius:999px;padding:.3rem .8rem;font-size:.85rem;background:var(--bg2);cursor:pointer}
+.chip.on{background:var(--ac);color:#111;border-color:var(--ac)}
+.btn{background:var(--ac);color:#111;font-weight:700;border-radius:999px;padding:.7rem 1.4rem}
+.btn2{border:1px solid currentColor;border-radius:999px;padding:.7rem 1.4rem}
+.scroll-x{overflow-x:auto}
+#vr{position:fixed;inset:0;z-index:100;background:#000;display:none}
+#vr.on{display:block}
+.eye{position:absolute;top:0;bottom:0;width:50%;perspective:900px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.eye.l{left:0}.eye.r{right:0;border-left:2px solid #222}
+.ring{position:relative;width:150px;height:200px;transform-style:preserve-3d;transition:transform .6s}
+.panel{position:absolute;inset:0;border-radius:10px;background:linear-gradient(160deg,#7c2d12,#4c1d95);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;font-weight:700;font-size:15px;backface-visibility:hidden;border:1px solid #fbbf24}
+</style>
+</head>
+<body>
+<header class="sticky top-0 z-50 border-b" style="background:var(--bg);border-color:var(--bd);top:env(safe-area-inset-top,0px)">
+ <nav class="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
+  <a href="#top" class="font-extrabold" style="color:var(--ac)">🎬 Sine&nbsp;2025</a>
+  <div class="hidden md:flex gap-6 text-sm">
+   <a href="#timeline">Timeline</a><a href="#mmff">MMFF 2025</a><a href="#info">Impormasyon</a>
+  </div>
+  <div class="flex items-center gap-2">
+   <button id="mute" class="chip" aria-label="Sound">🔊</button>
+   <button id="menu" class="md:hidden chip" aria-label="Menu">☰</button>
+  </div>
+ </nav>
+ <div id="mob" class="hidden md:hidden px-4 pb-3 flex-col gap-2 text-sm">
+  <a href="#timeline">Timeline</a><a href="#mmff">MMFF 2025</a><a href="#info">Impormasyon</a>
+ </div>
+</header>
+
+<section id="top" class="hero">
+ <div class="max-w-6xl mx-auto px-4 py-16 md:py-24 text-center">
+  <p class="text-sm tracking-widest uppercase" style="color:#fbbf24">Cinema 1–6 · SM · Ayala · Robinsons</p>
+  <h1 class="text-4xl md:text-6xl font-extrabold mt-3">Mga Pelikula sa Pilipinas<br>Enero–Disyembre 2025</h1>
+  <p class="mt-4 max-w-2xl mx-auto opacity-80">Interactive na timeline ng mga premiere at holdover. I-click ang pelikula para marinig ang AI voice, o pumasok sa VR Cinema.</p>
+  <div class="mt-8 flex flex-wrap gap-3 justify-center">
+   <a href="#timeline" class="btn" data-sfx="click">Simulan</a>
+   <button id="vrbtn" class="btn2">🥽 VR Cinema</button>
+   <a href="https://www.moviemeter.com" target="_blank" rel="noopener" class="btn2">Media Meter ↗</a>
+  </div>
+ </div>
+</section>
+
+<main class="max-w-6xl mx-auto px-4 py-10">
+ <section id="timeline">
+  <h2 class="text-2xl font-bold mb-4">Day-by-Day Timeline</h2>
+  <div class="flex flex-col md:flex-row gap-3 mb-4">
+   <input id="q" placeholder="Maghanap ng pelikula…" class="flex-1 rounded-lg px-4 py-2 border" style="background:var(--bg2);border-color:var(--bd);color:var(--tx)">
+   <button id="readm" class="chip">🗣️ Basahin ang buwan</button>
+  </div>
+  <div id="tabs" class="scroll-x flex gap-2 pb-3"></div>
+  <div id="list" class="grid gap-3 md:grid-cols-2 mt-2"></div>
+ </section>
+
+ <section id="mmff" class="mt-14">
+  <h2 class="text-2xl font-bold mb-1">MMFF 2025 · Dec 25–31</h2>
+  <p class="mb-4" style="color:var(--mu)">Eksklusibong Pilipino films sa Cinema 1–6.</p>
+  <div id="mm" class="grid grid-cols-2 md:grid-cols-3 gap-3"></div>
+ </section>
+
+ <section id="info" class="mt-14 card p-6 text-center">
+  <h2 class="text-xl font-bold">Para sa Karagdagang Impormasyon</h2>
+  <p class="mt-2" style="color:var(--mu)">Bisitahin ang Media Meter (MovieMeter) para sa ratings, cast at kasaysayan ng bawat pelikula.</p>
+  <a href="https://www.moviemeter.com" target="_blank" rel="noopener" class="btn inline-block mt-4">Bisitahin ang MovieMeter ↗</a>
+  <p class="text-xs mt-4" style="color:var(--mu)">Paalala: Karaniwang Miyerkules nagpapalit ng lineup ang mga sinehan sa PH. Ang mga petsa ay base sa ibinigay na listahan.</p>
+ </section>
+</main>
+
+<div id="vr">
+ <div class="eye l"><div class="ring"></div></div>
+ <div class="eye r"><div class="ring"></div></div>
+ <button id="vrx" class="absolute top-3 left-1/2 -translate-x-1/2 btn z-10" style="top:calc(env(safe-area-inset-top,0px) + 12px)">✕ Lumabas</button>
+ <div id="vrname" class="absolute bottom-6 left-0 right-0 text-center text-white font-bold z-10">I-drag o i-tilt para umikot</div>
+</div>
+
+<script>
+const D={
+"Enero":[["Jan 1–7","MMFF 2024 holdovers: And the Breadwinner Is…, Green Bones, The Kingdom, Espantaho, Uninvited, Topakk"],["Jan 8","Sonic the Hedgehog 3, Den of Thieves 2: Pantera, Better Man"],["Jan 15","The Damned, Babygirl"],["Jan 17","Wolf Man, The Brutalist"],["Jan 22","Presence, One of Them Days"],["Jan 24","Flight Risk, Inheritance"],["Jan 29","Sampung Utos Kay Josh, Ne Zha 2, Creation of the Gods II, Detective Chinatown 1900"],["Jan 31","Dog Man, Companion"]],
+"Pebrero":[["Feb 5","The Substance (re-release)"],["Feb 7","Love Hurts, Heart Eyes, Becoming Led Zeppelin"],["Feb 12","Captain America: Brave New World, Ex Ex Lovers, Paquil"],["Feb 14","Paddington in Peru, Bridget Jones: Mad About the Boy, The Gorge"],["Feb 19","Mananambal"],["Feb 21","The Monkey, The Unbreakable Boy"],["Feb 26","Everything About My Wife, The Caretakers"],["Feb 28","Last Breath, My Dead Friend Zoe"]],
+"Marso":[["Mar 5","In Thy Name"],["Mar 7","Mickey 17, In the Lost Lands, Night of the Zoopocalypse"],["Mar 12","Lilim"],["Mar 14","Novocaine, Black Bag, Opus, The Day the Earth Blew Up"],["Mar 21","Snow White, The Alto Knights, Locked, Ash"],["Mar 26","My Love Will Make You Disappear"],["Mar 28","A Working Man, Death of a Unicorn, The Woman in the Yard"]],
+"Abril":[["Apr 2","Sinagtala"],["Apr 4","A Minecraft Movie, Hell of a Summer, The Friend"],["Apr 9","Un-Ex You"],["Apr 11","The Amateur, Drop, Warfare, The King of Kings"],["Apr 17–18","Sarado ang karamihan ng sinehan (Semana Santa)"],["Apr 19","Sinners, Detective Conan: One-eyed Flashback, Samahan ng mga Makasalanan, Fatherland"],["Apr 25","The Accountant 2, Until Dawn, The Legend of Ochi"],["Apr 30","Thunderbolts*, Untold, Isolated"]],
+"Mayo":[["May 7","The Last Goodbye, In Between"],["May 9","Shadow Force, Clown in a Cornfield, Fight or Flight"],["May 16","Final Destination: Bloodlines, Hurry Up Tomorrow"],["May 21","Mission: Impossible – The Final Reckoning, ConMom"],["May 23","Lilo & Stitch, The Last Rodeo"],["May 28","Isang Komedya sa Langit"],["May 30","Karate Kid: Legends, Bring Her Back, The Phoenician Scheme"]],
+"Hunyo":[["Jun 6","Ballerina, The Ritual, Dangerous Animals"],["Jun 11","Only We Know, Cheat Day"],["Jun 13","How to Train Your Dragon, Materialists"],["Jun 18","Flower Girl"],["Jun 20","Elio, 28 Years Later, Bride Hard"],["Jun 25","F1"],["Jun 27","M3GAN 2.0"]],
+"Hulyo":[["Jul 2","Jurassic World Rebirth"],["Jul 9","Superman, I Remember You"],["Jul 18","Demon Slayer: Infinity Castle, Smurfs, I Know What You Did Last Summer, Eddington"],["Jul 23","Sunshine"],["Jul 25","The Fantastic Four: First Steps"],["Jul 30","P77, How to Get Away from My Toxic Family, Lasting Moments"]],
+"Agosto":[["Aug 1","The Bad Guys 2, The Naked Gun, Together"],["Aug 6","Meg & Ryan, Lola Barang"],["Aug 8","Weapons, Freakier Friday, Sketch"],["Aug 13","Wild Boys, Sa Likod ng Tsapa"],["Aug 15","Nobody 2, Americana"],["Aug 20","Posthouse, Mudrasta: Ang Beking Ina!"],["Aug 22","Honey Don’t!, Eden, Relay"],["Aug 29","Caught Stealing, The Roses, The Toxic Avenger"]],
+"Setyembre":[["Sep 3","The Conjuring: Last Rites, Chainsaw Man – Reze Arc, Gabby’s Dollhouse"],["Sep 5","Light of the World, Twinless"],["Sep 12","The Long Walk, Downton Abbey: The Grand Finale, The Exit 8, Spinal Tap II"],["Sep 19","Him, A Big Bold Beautiful Journey, The Senior"],["Sep 26","One Battle After Another, The Strangers: Chapter 2, Eleanor the Great"]],
+"Oktubre":[["Oct 3","The Smashing Machine, Good Boy, Bone Lake"],["Oct 10","Tron: Ares, Roofman, Kiss of the Spider Woman, Soul on Fire"],["Oct 15","Quezon"],["Oct 17","Black Phone 2, Good Fortune, After the Hunt, Truth & Treason"],["Oct 24","Regretting You, Springsteen: Deliver Me from Nowhere, Shelby Oaks, Bugonia, Corpse Bride (re-release)"],["Oct 31","Back to the Future (40th Anniversary)"]],
+"Nobyembre":[["Nov 1","KMJS’ Gabi ng Lagim: The Movie (Undas)"],["Nov 7","Predator: Badlands, Die My Love, Nuremberg, Christy, Sarah’s Oil"],["Nov 12","Meet, Greet & Bye"],["Nov 14","Now You See Me: Now You Don’t, The Running Man, Keeper"],["Nov 21","Wicked: For Good, Rental Family, Sisu: Road to Revenge"],["Nov 22","Jujutsu Kaisen: Execution"],["Nov 26","Zootopia 2, Eternity, Hamnet, Wake Up Dead Man (limited)"]],
+"Disyembre":[["Dec 5","Five Nights at Freddy’s 2, Kill Bill: The Whole Bloody Affair"],["Dec 12","Ella McCay, Silent Night, Deadly Night"],["Dec 17","Avatar: Fire and Ash"],["Dec 19","The SpongeBob Movie: Search for SquarePants, The Housemaid, David"],["Dec 25","MMFF 2025: tingnan ang seksyon sa ibaba"]]
+};
+const MM=["Call Me Mother","Shake, Rattle & Roll: Evil Origins","Love You So Bad","UnMarry","Bar Boys: After School","Manila’s Finest"];
+let cur="Enero",snd=true,ac;
+const $=s=>document.querySelector(s);
+function beep(f=600,d=.12,t="sine"){if(!snd)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=t;o.frequency.value=f;g.gain.value=.08;o.connect(g);g.connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.stop(ac.currentTime+d)}catch(e){}}
+function speak(t){if(!snd||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="fil-PH";const v=speechSynthesis.getVoices().find(v=>/fil|tl|PH/i.test(v.lang));if(v)u.voice=v;u.rate=.95;speechSynthesis.speak(u)}
+function esc(s){return s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]))}
+function render(){
+ const q=$("#q").value.toLowerCase();
+ $("#tabs").innerHTML=Object.keys(D).map(m=>`<button class="chip ${m==cur?'on':''}" data-m="${m}">${m}</button>`).join("");
+ const rows=D[cur].filter(r=>!q||r[1].toLowerCase().includes(q));
+ $("#list").innerHTML=rows.map((r,i)=>`<article class="card p-4 cursor-pointer" data-i="${i}"><div class="text-sm font-bold" style="color:var(--ac)">${esc(r[0])}</div><div class="mt-1">${esc(r[1])}</div></article>`).join("")||`<p style="color:var(--mu)">Walang tugma.</p>`;
+ $("#list").dataset.rows=JSON.stringify(rows);
+}
+$("#tabs").onclick=e=>{const m=e.target.dataset.m;if(m){cur=m;beep(700);render()}};
+$("#list").onclick=e=>{const a=e.target.closest("article");if(!a)return;const r=JSON.parse($("#list").dataset.rows)[a.dataset.i];beep(520,.15,"triangle");speak(r[0]+". "+r[1])};
+$("#q").oninput=render;
+$("#readm").onclick=()=>{beep(880);speak(cur+" 2025. "+D[cur].map(r=>r[0]+": "+r[1]).join(". "))};
+$("#mm").innerHTML=MM.map((t,i)=>`<div class="card p-4 cursor-pointer" data-t="${esc(t)}"><div class="text-xs" style="color:var(--ac)">Cinema ${i+1}</div><div class="font-bold mt-1">${esc(t)}</div></div>`).join("");
+$("#mm").onclick=e=>{const c=e.target.closest("[data-t]");if(c){beep(440,.2,"square");speak("Metro Manila Film Festival 2025. "+c.dataset.t)}};
+$("#mute").onclick=function(){snd=!snd;this.textContent=snd?"🔊":"🔇";if(!snd)speechSynthesis.cancel();else beep()};
+$("#menu").onclick=()=>{$("#mob").classList.toggle("hidden");$("#mob").classList.toggle("flex")};
+document.querySelectorAll("[data-sfx]").forEach(b=>b.addEventListener("click",()=>beep(660)));
+// VR cinema
+let ry=0,drag=null;
+const films=[].concat(...Object.values(D).map(m=>m.map(r=>r[1].split(", ")[0]))).slice(0,24);
+function buildVR(){document.querySelectorAll(".ring").forEach(r=>{r.innerHTML=films.map((f,i)=>`<div class="panel" style="transform:rotateY(${i*360/films.length}deg) translateZ(340px)">${esc(f)}</div>`).join("")})}
+function rot(){document.querySelectorAll(".ring").forEach(r=>r.style.transform=`translateZ(-340px) rotateY(${ry}deg)`);const i=((Math.round(-ry/(360/films.length))%films.length)+films.length)%films.length;$("#vrname").textContent=films[i]}
+$("#vrbtn").onclick=()=>{buildVR();$("#vr").classList.add("on");beep(300,.4,"sawtooth");rot();speak("Pumasok ka na sa VR Cinema")};
+$("#vrx").onclick=()=>{$("#vr").classList.remove("on");speechSynthesis.cancel()};
+$("#vr").addEventListener("pointerdown",e=>drag=e.clientX);
+addEventListener("pointerup",()=>drag=null);
+$("#vr").addEventListener("pointermove",e=>{if(drag!==null){ry+=(e.clientX-drag)*.4;drag=e.clientX;rot()}});
+addEventListener("deviceorientation",e=>{if($("#vr").classList.contains("on")&&e.gamma!=null){ry+=e.gamma*.02;rot()}});
+$("#vr").addEventListener("dblclick",()=>{beep(500);speak(films[((Math.round(-ry/(360/films.length))%films.length)+films.length)%films.length])});
+render();
+</script>
+</body>
+</html>
